@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:18
+    container_name: smart-studio-db
+    environment:
+      POSTGRES_USER: myuser # default superuser
+      POSTGRES_PASSWORD: mypassword # the password which was set
+      POSTGRES_DB: smart-studio
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql # persistent data
+      - .db:/docker-entrypoint-initdb.d # run init scripts
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
